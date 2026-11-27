@@ -69,7 +69,7 @@ function cleanWishes(input) {
 // Couples never draw each other, in either direction.
 const COUPLES = [
   ["gina", "chris"], ["amaya", "franco"], ["priscilla", "sebastian"],
-  ["mariana", "pepe"], ["maite", "giovanni"],
+  ["mariana", "pepe"], ["maite", "giovanni"], ["fabricio", "cristina"],
 ];
 const PARTNER = {};
 for (const [a, b] of COUPLES) { PARTNER[a] = b; PARTNER[b] = a; }
