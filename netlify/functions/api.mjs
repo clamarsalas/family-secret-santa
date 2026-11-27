@@ -66,16 +66,28 @@ function cleanWishes(input) {
   return out;
 }
 
+// Couples never draw each other, in either direction.
+const COUPLES = [
+  ["gina", "chris"], ["amaya", "franco"], ["priscilla", "sebastian"],
+  ["mariana", "pepe"], ["maite", "giovanni"],
+];
+const PARTNER = {};
+for (const [a, b] of COUPLES) { PARTNER[a] = b; PARTNER[b] = a; }
+
 // Sattolo shuffle: one single loop, so nobody draws themselves.
+// Reshuffle until no one has drawn their partner.
 function drawPairs() {
-  const order = [...KEYS];
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = randomInt(0, i + 1);
-    [order[i], order[j]] = [order[j], order[i]];
+  for (let attempt = 0; attempt < 5000; attempt++) {
+    const order = [...KEYS];
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = randomInt(0, i);
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    const pairs = {};
+    order.forEach((k, i) => { pairs[k] = order[(i + 1) % order.length]; });
+    if (KEYS.every((k) => PARTNER[k] !== pairs[k])) return pairs;
   }
-  const pairs = {};
-  order.forEach((k, i) => { pairs[k] = order[(i + 1) % order.length]; });
-  return pairs;
+  throw new Error("draw failed");
 }
 
 async function login(body) {
