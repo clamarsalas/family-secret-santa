@@ -8,14 +8,19 @@ const PEOPLE = {
 };
 const KEYS = Object.keys(PEOPLE);
 
-// Kids — update this list as needed
+// Kids — The Lamars
 const KIDS = {
-  alfonsina: { name: "Alfonsina", pet: false },
-  amayita:   { name: "Amayita",   pet: false },
-  gianfranco:{ name: "Gianfranco",pet: false },
-  franquito: { name: "Franquito", pet: false },
-  mia:       { name: "Mia",       pet: false },
-  pelusa:    { name: "Pelusa",    pet: true  },
+  cristobal_e: { name: "Cristóbal Emidio", pet: false },
+  camilo:      { name: "Camilo",           pet: false },
+  dylan:       { name: "Dylan",            pet: false },
+  alfonsina:   { name: "Alfonsina",        pet: false },
+  eliana:      { name: "Eliana",           pet: false },
+  amelia:      { name: "Amelia",           pet: false },
+  manuelito:   { name: "Manuelito",        pet: false },
+  mathias:     { name: "Mathias",          pet: false },
+  waldon:      { name: "Waldón",           pet: true  },
+  toby:        { name: "Toby",             pet: true  },
+  esperanza:   { name: "Esperanza",        pet: true  },
 };
 const KID_KEYS = Object.keys(KIDS);
 
@@ -251,10 +256,8 @@ export default async (req) => {
     if (body.action === "login") return login(body);
     if (body.action === "admin") return admin(body);
 
-    // Public state (family-code-gated)
+    // Public state — family code gating is client-side only
     if (body.action === "state") {
-      const fc = familyCode();
-      if (fc && !same(body.family || "", fc)) return fail("family", 401);
       return json(strip(await publicState()));
     }
 
