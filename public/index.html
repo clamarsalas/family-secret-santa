@@ -1,107 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Family Secret Santa</title>
+<title>Navidad en Familia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Layout: one narrow column on a pine-green night; paper gift tags hold the content. */
-  --pine: #0e3b2d;
-  --pine-deep: #092a20;
-  --paper: #f3f7f4;
-  --ink: #10261d;
-  --muted: #5a7167;
-  --berry: #c5243b;
-  --berry-deep: #9c1a2d;
-  --gold: #e6b84a;
-  --line: #d5e0d9;
-  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
-  --body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Layout: one narrow column under a Bethlehem night sky; two doors (Santa red, Niño Jesús blue) lead to paper cards. */
+  --night: #13234d;
+  --night-deep: #0a1533;
+  --paper: #f8f6f0;
+  --ink: #17213d;
+  --muted: #5d6784;
+  --santa: #c7252f;
+  --santa-deep: #9a1820;
+  --sky: #2c68ad;
+  --sky-deep: #1d4c85;
+  --gold: #f2c44e;
+  --line: #dde1ec;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
-  background-color: var(--pine);
+  background-color: var(--night);
   background-image:
-    radial-gradient(circle at 12% 8%, rgba(255,255,255,.5) 0 1.5px, transparent 2px),
-    radial-gradient(circle at 78% 4%, rgba(255,255,255,.35) 0 2px, transparent 2.5px),
-    radial-gradient(circle at 42% 16%, rgba(255,255,255,.3) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 92% 22%, rgba(255,255,255,.4) 0 1.5px, transparent 2px),
-    radial-gradient(circle at 28% 30%, rgba(255,255,255,.2) 0 2px, transparent 2.5px),
-    linear-gradient(var(--pine-deep), var(--pine) 420px);
-  background-size: 340px 340px, 420px 420px, 280px 280px, 380px 380px, 460px 460px, 100% 100%;
+    radial-gradient(circle at 14% 9%, rgba(255,255,255,.7) 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 81% 5%, rgba(255,255,255,.5) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle at 46% 17%, rgba(255,255,255,.45) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 93% 24%, rgba(242,196,78,.7) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 27% 31%, rgba(255,255,255,.3) 0 1.6px, transparent 2.2px),
+    linear-gradient(var(--night-deep), var(--night) 460px);
+  background-size: 330px 330px, 410px 410px, 270px 270px, 390px 390px, 450px 450px, 100% 100%;
   color: var(--paper);
   font: 400 17px/1.5 var(--body);
   min-height: 100vh;
 }
 .wrap { max-width: 520px; margin: 0 auto; padding: 20px 16px 56px; display: flex; flex-direction: column; gap: 20px; }
-header { display: flex; flex-direction: column; gap: 10px; }
+#app { padding: 0; }
+header { display: flex; flex-direction: column; gap: 8px; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .eyebrow { font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
-h1 { font: 800 clamp(40px, 13vw, 60px)/.95 var(--display); margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font: 800 clamp(38px, 12vw, 56px)/.95 var(--display); margin: 0; text-wrap: balance; }
 h1 em { font-style: normal; color: var(--gold); }
-h2 { font: 800 24px/1.1 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 800 26px/1.1 var(--display); margin: 0; text-wrap: balance; }
+h3 { font: 800 19px/1.2 var(--display); margin: 0; }
 p { margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 3px 12px; font-size: 14px; font-weight: 600; }
 .lang { display: inline-flex; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; overflow: hidden; flex: none; }
 .lang button { background: none; border: 0; color: var(--paper); font: 800 13px var(--body); padding: 7px 12px; cursor: pointer; }
-.lang button[aria-pressed="true"] { background: var(--paper); color: var(--pine); }
+.lang button[aria-pressed="true"] { background: var(--paper); color: var(--night); }
+.soft { color: rgba(248,246,240,.8); }
 
 .card { background: var(--paper); color: var(--ink); border-radius: 18px; padding: 20px 18px; display: flex; flex-direction: column; gap: 14px; }
 .card .hint { color: var(--muted); font-size: 15px; }
-.soft { color: rgba(243,247,244,.78); }
+
+/* The two doors */
+.doors { display: flex; flex-direction: column; gap: 14px; }
+.door { display: flex; align-items: center; gap: 16px; text-align: left; border: 0; border-radius: 22px; padding: 18px; color: #fff; cursor: pointer; font-family: var(--body); width: 100%; }
+.door.santa { background: var(--santa); box-shadow: 0 8px 0 var(--santa-deep); }
+.door.nino { background: var(--sky); box-shadow: 0 8px 0 var(--sky-deep); }
+.door svg { width: 84px; height: 84px; flex: none; }
+.door strong { font: 800 26px/1.05 var(--display); display: block; }
+.door span { font-size: 15px; opacity: .92; }
+.door:active, .name:active { transform: translateY(2px); }
 
 .names { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.name { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--paper); color: var(--ink); border: 0; border-radius: 14px; padding: 14px 16px; font: 800 19px var(--display); cursor: pointer; text-align: left; }
-.name:active { transform: scale(.98); }
+.name { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--paper); color: var(--ink); border: 0; border-radius: 14px; padding: 14px 16px; font: 800 20px var(--display); cursor: pointer; text-align: left; overflow-wrap: anywhere; }
 .name .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--line); flex: none; }
-.name.joined .dot { background: var(--berry); border-color: var(--berry); }
+.name.on .dot { background: var(--santa); border-color: var(--santa); }
+.name.kid.on .dot { background: var(--gold); border-color: var(--gold); }
 .legend { font-size: 14px; display: flex; align-items: center; gap: 8px; }
-.legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--berry); display: inline-block; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--santa); display: inline-block; }
+.legend.kid i { background: var(--gold); }
 
 label { font-weight: 800; font-size: 14px; display: flex; flex-direction: column; gap: 6px; }
 input, textarea { font: 400 17px var(--body); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; min-width: 0; }
-textarea { resize: vertical; min-height: 76px; }
+textarea { resize: vertical; min-height: 84px; }
+textarea.big { min-height: 150px; }
 input.pin { font: 800 28px var(--display); letter-spacing: .4em; text-align: center; }
-.btn { font: 800 17px var(--body); border: 0; border-radius: 12px; padding: 13px 18px; cursor: pointer; background: var(--berry); color: #fff; }
+.btn { font: 800 17px var(--body); border: 0; border-radius: 12px; padding: 13px 18px; cursor: pointer; background: var(--santa); color: #fff; }
+.btn.blue { background: var(--sky); }
 .btn:disabled { opacity: .55; cursor: default; }
 .btn.ghost { background: none; color: var(--ink); border: 1.5px solid var(--line); }
 .btn.small { padding: 8px 12px; font-size: 14px; }
 .link { background: none; border: 0; padding: 0; color: inherit; font: 600 15px var(--body); text-decoration: underline; cursor: pointer; }
-:is(button, input, textarea, summary, a):focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+:is(button, input, textarea, summary, a, audio):focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .row.between { justify-content: space-between; }
-.err { color: var(--berry-deep); font-weight: 800; font-size: 15px; }
+.err { color: var(--santa-deep); font-weight: 800; font-size: 15px; }
 .ok { color: #1c6b4a; font-weight: 800; font-size: 14px; }
 
-/* The gift tag */
-.tag { position: relative; background: var(--berry); color: #fff; border-radius: 22px; padding: 46px 20px 24px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; border: 0; width: 100%; font-family: var(--body); box-shadow: 0 10px 0 var(--berry-deep); }
+.tag { position: relative; background: var(--santa); color: #fff; border-radius: 22px; padding: 46px 20px 24px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; border: 0; width: 100%; font-family: var(--body); box-shadow: 0 10px 0 var(--santa-deep); }
 button.tag { cursor: pointer; }
-.tag::before { content: ""; position: absolute; top: 16px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--pine); box-shadow: 0 0 0 4px var(--gold); }
-.tag .to { font-weight: 800; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #ffd9de; }
-.tag .who { font: 800 clamp(44px, 15vw, 68px)/1 var(--display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.tag::before { content: ""; position: absolute; top: 16px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--night); box-shadow: 0 0 0 4px var(--gold); }
+.tag .to { font-weight: 800; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #ffd9dc; }
+.tag .who { font: 800 clamp(44px, 15vw, 68px)/1 var(--display); overflow-wrap: anywhere; }
 .tag .q { font: 800 64px/1 var(--display); color: var(--gold); }
-.tag .sub { font-size: 15px; color: #ffe6e9; }
+.tag .sub { font-size: 15px; color: #ffe6e8; }
 .tag.shown { animation: pop .45s cubic-bezier(.2,1.4,.4,1); }
 .tag .link { color: #fff; margin-top: 6px; }
 @keyframes pop { from { transform: rotate(-4deg) scale(.86); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .tag.shown { animation: none; } .name:active { transform: none; } }
+@keyframes pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .tag.shown, .rec i { animation: none; } .door:active, .name:active { transform: none; } }
 
 ul.wishes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 ul.wishes li { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--line); }
 ul.wishes li:first-child { border-top: 0; }
 ul.wishes .t { overflow-wrap: anywhere; min-width: 0; }
-ul.wishes a { color: var(--berry-deep); font-weight: 800; font-size: 14px; display: inline-block; }
+ul.wishes a { color: var(--santa-deep); font-weight: 800; font-size: 14px; display: inline-block; }
+ul.wishes.star li::before { content: "★"; color: var(--gold); flex: none; }
+ul.wishes.star li { justify-content: flex-start; font-size: 19px; }
+ul.wishes.star .t { flex: 1; }
 .x { flex: none; background: none; border: 1.5px solid var(--line); color: var(--muted); border-radius: 10px; width: 36px; height: 36px; font: 800 16px var(--body); cursor: pointer; }
-.note { background: #e5efe9; border-radius: 12px; padding: 10px 12px; font-size: 15px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.note { background: #e9edf6; border-radius: 12px; padding: 10px 12px; font-size: 15px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.letter { background: #fff; border: 1.5px dashed var(--gold); border-radius: 14px; padding: 14px; font-size: 19px; line-height: 1.55; overflow-wrap: anywhere; white-space: pre-wrap; }
 .addform { display: flex; flex-direction: column; gap: 8px; }
+audio { width: 100%; }
+.rec { display: flex; align-items: center; gap: 10px; font: 800 22px var(--display); color: var(--santa-deep); }
+.rec i { width: 14px; height: 14px; border-radius: 50%; background: var(--santa); animation: pulse 1s infinite; }
 details { border-top: 1px solid var(--line); padding: 10px 0; }
 details:first-of-type { border-top: 0; }
 summary { cursor: pointer; font-weight: 800; display: flex; justify-content: space-between; gap: 10px; list-style: none; }
@@ -110,6 +134,13 @@ summary span { color: var(--muted); font-weight: 600; font-size: 14px; flex: non
 details > div { padding-top: 8px; display: flex; flex-direction: column; gap: 8px; }
 .adm li { align-items: center; }
 footer { text-align: center; font-size: 14px; }
+  /* Bought progress */
+  .kid-wishes { margin-top: 10px; padding-left: 0; }
+  .kid-wishes li { font-size: 15px; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .kid-wishes li.bought .t { text-decoration: line-through; opacity: .5; }
+  .bought-btn { font-size: 13px !important; padding: 5px 10px !important; border-radius: 8px !important; white-space: nowrap; flex: none; }
+  .bought-btn.active { background: #1c6b4a !important; color: #fff !important; border-color: #1c6b4a !important; }
+  .progress-pill { display: inline-block; background: rgba(28,107,74,.15); color: #1c6b4a; border-radius: 999px; font-size: 13px; font-weight: 800; padding: 1px 10px; margin-left: 6px; }
 </style>
 </head>
 <body>
@@ -117,97 +148,131 @@ footer { text-align: center; font-size: 14px; }
   <header>
     <div class="top">
       <span class="eyebrow" id="eyebrow"></span>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" id="lang-en" data-lang="en">EN</button>
+      <div class="lang" role="group" aria-label="Idioma">
         <button type="button" id="lang-es" data-lang="es">ES</button>
+        <button type="button" id="lang-en" data-lang="en">EN</button>
       </div>
     </div>
     <h1 id="title"></h1>
     <div class="chips" id="chips"></div>
+    <p class="soft" id="note"></p>
   </header>
-  <main id="app" class="wrap" style="padding:0"></main>
+  <main id="app" class="wrap"></main>
   <footer id="foot"></footer>
 </div>
+
+<template id="svg-santa"><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M14 60 C18 30 36 12 58 14 C70 16 76 28 74 40 L66 36 C62 30 54 30 50 38 L60 60 Z" fill="#fff" opacity=".18"/><path d="M16 58 C20 32 36 16 56 18 C66 19 72 28 70 38 C62 30 52 32 50 40 L58 58 Z" fill="#fff"/><path d="M19 57 C23 35 37 22 54 23 C60 24 64 28 65 33 C56 29 47 33 46 41 L53 57 Z" fill="#c7252f" stroke="#9a1820" stroke-width="1.5"/><rect x="10" y="54" width="54" height="14" rx="7" fill="#fff"/><circle cx="71" cy="40" r="7" fill="#fff"/></svg></template>
+<template id="svg-nino"><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M42 4 L46 20 L62 24 L46 28 L42 44 L38 28 L22 24 L38 20 Z" fill="#f2c44e"/><path d="M42 40 L42 52" stroke="#f2c44e" stroke-width="2" stroke-linecap="round" opacity=".7"/><circle cx="33" cy="56" r="8" fill="none" stroke="#f2c44e" stroke-width="2.5"/><circle cx="33" cy="57" r="5" fill="#fff"/><path d="M36 54 C46 50 58 54 62 62 L32 66 Z" fill="#fff"/><path d="M14 62 L70 62 L64 72 L20 72 Z" fill="#e8b15a"/><path d="M22 72 L16 82 M62 72 L68 82 M22 82 L62 72 M62 82 L22 72" stroke="#e8b15a" stroke-width="3" stroke-linecap="round"/></svg></template>
+
 <script>
 (function () {
   "use strict";
   var T = {
-    en: {
-      eyebrow: "Family gift exchange 2026", title: ["Secret", "Santa"],
-      who: "Who are you?", whoHint: "Tap your name. The first time, you create a PIN only you know.",
-      legend: "Already joined",
-      createPin: "Create your PIN", enterPin: "Enter your PIN",
-      createHelp: "Pick 4 digits. You need them each time you come back, so nobody else can see who you drew.",
-      pin: "PIN", pin2: "Repeat PIN", go: "Continue", back: "Back",
-      forgot: "Forgot it? Ask Chris to reset your PIN.",
-      e_bad_pin: "That PIN isn't right. Try again.", e_locked: "Too many tries. Wait {m} minutes and try again.",
-      e_mismatch: "The two PINs don't match.", e_pinfmt: "Use exactly 4 digits.",
-      e_net: "Couldn't connect. Check your signal and try again.", e_bad_code: "That code isn't right.",
-      e_not_configured: "The site isn't finished being set up yet.", e_taken: "Someone already made a PIN for this name. Enter it, or ask Chris to reset it.",
-      hi: "Hi, {n}", switch: "Not {n}? Switch",
-      giving: "You're giving to", tap: "Tap to reveal", look: "Make sure nobody's looking", hide: "Hide name",
-      notDrawn: "Names haven't been drawn yet", notDrawnSub: "Add your wish list while you wait.",
-      theirList: "{n}'s wish list", theirEmpty: "{n} hasn't added any ideas yet. Check back soon.",
-      myList: "My wish list", myHint: "Your Secret Santa sees this. Add a few ideas at different prices.",
-      itemPh: "Gift idea", linkPh: "Link (optional)", add: "Add idea", remove: "Remove",
-      noteLabel: "Sizes, colors, things to avoid", saveNote: "Save note", saved: "Saved", saving: "Saving…",
-      all: "Everyone's wish lists", ideas: "{c} ideas", idea1: "1 idea", none: "No ideas yet", openLink: "Open link",
-      budget: "Budget", date: "Exchange",
-      organizer: "Organizer", code: "Organizer code", open: "Open", close: "Close",
-      joined: "{j} of {t} have joined", draw: "Draw names", redraw: "Draw again",
-      confirm: "Tap again to confirm", confirmRe: "Tap again: this replaces the current draw",
-      isDrawn: "Names are drawn. Everyone can reveal their person.", isNotDrawn: "Names are not drawn yet.",
-      resetPin: "Reset PIN", resetDone: "PIN cleared", save: "Save", budgetPh: "e.g. $30", datePh: "e.g. Dec 24",
-      notJoined: "not joined"
-    },
     es: {
-      eyebrow: "Intercambio familiar 2026", title: ["Amigo", "Secreto"],
-      who: "¿Quién eres?", whoHint: "Toca tu nombre. La primera vez creas un PIN que solo tú conoces.",
-      legend: "Ya se unió",
+      eyebrow: "Navidad 2026", title: ["Navidad en", "Familia"], familyOf: "{f}",
+      gateTitle: "Entrada de la familia", gateHint: "Escribe el código que te compartieron para entrar.", gateLabel: "Código de la familia", enter: "Entrar",
+      doorSanta: "Amigo Secreto", doorSantaSub: "Descubre a quién te tocó y arma tu lista de deseos.",
+      doorNino: "Cartas de los niños", doorNinoSub: "Tu lista y tu deseo para Santa y el Niño Jesús. Las mascotas también.",
+      home: "← Inicio", kidsBack: "← Todos los niños",
+      who: "¿Quién eres?", whoHint: "Toca tu nombre. La primera vez creas un PIN que solo tú conoces.", legend: "Ya se unió",
       createPin: "Crea tu PIN", enterPin: "Escribe tu PIN",
       createHelp: "Elige 4 dígitos. Los necesitas cada vez que vuelvas, para que nadie más vea a quién te tocó.",
       pin: "PIN", pin2: "Repite el PIN", go: "Continuar", back: "Volver",
-      forgot: "¿Lo olvidaste? Pídele a Chris que reinicie tu PIN.",
+      forgot: "¿Lo olvidaste? Pide al organizador que reinicie tu PIN.",
       e_bad_pin: "Ese PIN no es correcto. Intenta de nuevo.", e_locked: "Demasiados intentos. Espera {m} minutos e intenta de nuevo.",
       e_mismatch: "Los dos PIN no coinciden.", e_pinfmt: "Usa exactamente 4 dígitos.",
       e_net: "No se pudo conectar. Revisa tu señal e intenta de nuevo.", e_bad_code: "Ese código no es correcto.",
-      e_not_configured: "El sitio aún no termina de configurarse.", e_taken: "Alguien ya creó un PIN para este nombre. Escríbelo o pídele a Chris que lo reinicie.",
+      e_family: "Ese código no es correcto. Pregunta a quien te envió el enlace.",
+      e_not_configured: "El sitio aún no termina de configurarse.", e_taken: "Alguien ya creó un PIN para este nombre. Escríbelo o pide que lo reinicien.",
+      e_draw_failed: "No se pudo hacer el sorteo con estos nombres y parejas.", e_too_big: "La grabación es muy larga. Graba una más corta.",
+      e_bad_audio: "No se pudo guardar el audio. Intenta grabar de nuevo.", e_mic: "No se pudo usar el micrófono. Permite el micrófono en tu navegador o escribe tu deseo.",
       hi: "Hola, {n}", switch: "¿No eres {n}? Cambiar",
       giving: "Te tocó regalarle a", tap: "Toca para ver", look: "Asegúrate de que nadie esté mirando", hide: "Ocultar nombre",
       notDrawn: "Aún no se hace el sorteo", notDrawnSub: "Agrega tu lista de deseos mientras tanto.",
       theirList: "Lista de deseos de {n}", theirEmpty: "{n} aún no agrega ideas. Vuelve pronto.",
       myList: "Mi lista de deseos", myHint: "Tu amigo secreto ve esto. Agrega varias ideas de distintos precios.",
-      itemPh: "Idea de regalo", linkPh: "Enlace (opcional)", add: "Agregar idea", remove: "Quitar",
+      itemPh: "Idea de regalo", linkPh: "Enlace (opcional)", add: "Agregar", remove: "Quitar",
       noteLabel: "Tallas, colores, cosas que evitar", saveNote: "Guardar nota", saved: "Guardado", saving: "Guardando…",
       all: "Listas de deseos de todos", ideas: "{c} ideas", idea1: "1 idea", none: "Sin ideas todavía", openLink: "Abrir enlace",
       budget: "Presupuesto", date: "Intercambio",
-      organizer: "Organizador", code: "Código de organizador", open: "Abrir", close: "Cerrar",
+      kidsTitle: "¿De quién es la carta?", kidsHint: "Toca tu nombre para escribir tu carta o escuchar la de alguien más.", kidsLegend: "Ya escribió su carta", pets: "Las mascotas",
+      letterOf: "Carta de {n}", letterTo: "Para Santa y el Niño Jesús",
+      kidList: "Mi lista de Navidad", kidListEmpty: "Todavía no hay regalos en la lista.", kidItemPh: "Un regalo que quiero",
+      kidWish: "Mi deseo de Navidad", kidWishEmpty: "Todavía no hay un deseo escrito.", kidWishPh: "Querido Santa y Niño Jesús, esta Navidad deseo…",
+      kidAudio: "Mi deseo con mi voz", listen: "Cargando audio…", write: "Escribir mi carta", done: "Listo, terminar", saveWish: "Guardar mi deseo",
+      record: "Grabar mi deseo", rerecord: "Grabar de nuevo", stop: "Detener y guardar", delAudio: "Borrar audio", recHint: "Hasta 60 segundos.",
+      noRec: "Este navegador no permite grabar. Puedes escribir tu deseo.", uploading: "Guardando audio…",
+      organizer: "Organizador", code: "Código de organizador", open: "Abrir",
       joined: "{j} de {t} se han unido", draw: "Hacer el sorteo", redraw: "Sortear de nuevo",
       confirm: "Toca otra vez para confirmar", confirmRe: "Toca otra vez: esto reemplaza el sorteo actual",
       isDrawn: "El sorteo está hecho. Todos pueden ver a quién les tocó.", isNotDrawn: "Aún no se hace el sorteo.",
       resetPin: "Reiniciar PIN", resetDone: "PIN borrado", save: "Guardar", budgetPh: "ej. $30", datePh: "ej. 24 dic",
-      notJoined: "no se ha unido"
+      notJoined: "no se ha unido", kidsAdm: "Cartas de los niños", clearKid: "Borrar carta", clearDone: "Carta borrada", bought: "Comprado", markBought: "Marcar comprado", hasLetter: "con carta", noLetter: "sin carta", withAudio: "con audio"
+    },
+    en: {
+      eyebrow: "Christmas 2026", title: ["Family", "Christmas"], familyOf: "{f}",
+      gateTitle: "Family entrance", gateHint: "Type the code that was shared with you to come in.", gateLabel: "Family code", enter: "Enter",
+      doorSanta: "Secret Santa", doorSantaSub: "See who you drew and build your wish list.",
+      doorNino: "Kids' letters", doorNinoSub: "Your list and your wish for Santa and Baby Jesus. Pets too.",
+      home: "← Home", kidsBack: "← All kids",
+      who: "Who are you?", whoHint: "Tap your name. The first time, you create a PIN only you know.", legend: "Already joined",
+      createPin: "Create your PIN", enterPin: "Enter your PIN",
+      createHelp: "Pick 4 digits. You need them each time you come back, so nobody else can see who you drew.",
+      pin: "PIN", pin2: "Repeat PIN", go: "Continue", back: "Back",
+      forgot: "Forgot it? Ask the organizer to reset your PIN.",
+      e_bad_pin: "That PIN isn't right. Try again.", e_locked: "Too many tries. Wait {m} minutes and try again.",
+      e_mismatch: "The two PINs don't match.", e_pinfmt: "Use exactly 4 digits.",
+      e_net: "Couldn't connect. Check your signal and try again.", e_bad_code: "That code isn't right.",
+      e_family: "That code isn't right. Ask whoever sent you the link.",
+      e_not_configured: "The site isn't finished being set up yet.", e_taken: "Someone already made a PIN for this name. Enter it, or ask for a reset.",
+      e_draw_failed: "The draw can't be done with these names and couples.", e_too_big: "That recording is too long. Record a shorter one.",
+      e_bad_audio: "The audio couldn't be saved. Try recording again.", e_mic: "The microphone couldn't be used. Allow the microphone in your browser, or write your wish.",
+      hi: "Hi, {n}", switch: "Not {n}? Switch",
+      giving: "You're giving to", tap: "Tap to reveal", look: "Make sure nobody's looking", hide: "Hide name",
+      notDrawn: "Names haven't been drawn yet", notDrawnSub: "Add your wish list while you wait.",
+      theirList: "{n}'s wish list", theirEmpty: "{n} hasn't added any ideas yet. Check back soon.",
+      myList: "My wish list", myHint: "Your Secret Santa sees this. Add a few ideas at different prices.",
+      itemPh: "Gift idea", linkPh: "Link (optional)", add: "Add", remove: "Remove",
+      noteLabel: "Sizes, colors, things to avoid", saveNote: "Save note", saved: "Saved", saving: "Saving…",
+      all: "Everyone's wish lists", ideas: "{c} ideas", idea1: "1 idea", none: "No ideas yet", openLink: "Open link",
+      budget: "Budget", date: "Exchange",
+      kidsTitle: "Whose letter is it?", kidsHint: "Tap your name to write your letter, or listen to someone else's.", kidsLegend: "Already wrote a letter", pets: "The pets",
+      letterOf: "{n}'s letter", letterTo: "To Santa and Baby Jesus",
+      kidList: "My Christmas list", kidListEmpty: "No gifts on the list yet.", kidItemPh: "A gift I want",
+      kidWish: "My Christmas wish", kidWishEmpty: "No written wish yet.", kidWishPh: "Dear Santa and Baby Jesus, this Christmas I wish…",
+      kidAudio: "My wish in my voice", listen: "Loading audio…", write: "Write my letter", done: "Done", saveWish: "Save my wish",
+      record: "Record my wish", rerecord: "Record again", stop: "Stop and save", delAudio: "Delete audio", recHint: "Up to 60 seconds.",
+      noRec: "This browser can't record. You can write your wish instead.", uploading: "Saving audio…",
+      organizer: "Organizer", code: "Organizer code", open: "Open",
+      joined: "{j} of {t} have joined", draw: "Draw names", redraw: "Draw again",
+      confirm: "Tap again to confirm", confirmRe: "Tap again: this replaces the current draw",
+      isDrawn: "Names are drawn. Everyone can reveal their person.", isNotDrawn: "Names are not drawn yet.",
+      resetPin: "Reset PIN", resetDone: "PIN cleared", save: "Save", budgetPh: "e.g. $30", datePh: "e.g. Dec 24",
+      notJoined: "not joined", kidsAdm: "Kids' letters", clearKid: "Clear letter", clearDone: "Letter cleared", bought: "Bought", markBought: "Mark as bought", hasLetter: "has letter", noLetter: "no letter", withAudio: "with audio"
     }
   };
 
   var store = {
-    get: function (k) { try { return JSON.parse(localStorage.getItem("santa:" + k)); } catch (e) { return null; } },
-    set: function (k, v) { try { localStorage.setItem("santa:" + k, JSON.stringify(v)); } catch (e) {} },
-    del: function (k) { try { localStorage.removeItem("santa:" + k); } catch (e) {} }
+    get: function (k) { try { return JSON.parse(localStorage.getItem("navidad:" + k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem("navidad:" + k, JSON.stringify(v)); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem("navidad:" + k); } catch (e) {} }
   };
 
   var S = {
-    lang: store.get("lang") || ((navigator.language || "en").slice(0, 2) === "es" ? "es" : "en"),
-    session: store.get("session"),   // {name, token}
-    pub: null,                       // public state
-    data: null,                      // signed-in state
-    view: "pick",                    // pick | pin | home | admin
+    lang: store.get("lang") || ((navigator.language || "es").slice(0, 2) === "en" ? "en" : "es"),
+    family: store.get("family") || "",
+    session: store.get("session"),
+    pub: null, data: null,
+    view: "gate",          // gate | home | pick | pin | santa | kids | kid | admin
     picking: null, revealed: false, err: "", busy: false, flash: "",
+    kid: null, kidData: null, kidEdit: false, audioUrl: "", audioFor: "",
+    rec: null,             // {recorder, stream, chunks, started, timer}
     adminCode: "", adminOpen: false, confirmDraw: false
   };
+  var openDetails = {};
 
   function t(k, vars) {
-    var s = T[S.lang][k] || T.en[k] || k;
+    var s = T[S.lang][k] || T.es[k] || k;
     if (vars) for (var v in vars) s = s.split("{" + v + "}").join(vars[v]);
     return s;
   }
@@ -226,26 +291,29 @@ footer { text-align: center; font-size: 14px; }
     }
     return el;
   }
+  function icon(id) { return document.getElementById(id).content.firstElementChild.cloneNode(true); }
   function nameOf(key) {
     var list = (S.data || S.pub || {}).people || [];
     for (var i = 0; i < list.length; i++) if (list[i].key === key) return list[i].name;
     return key;
   }
   function errText(e) {
-    var code = (e && e.error) || "net";
-    var key = "e_" + code;
-    return T.en[key] ? t(key, { m: (e && e.minutes) || 10 }) : t("e_net");
+    var key = "e_" + ((e && e.error) || "net");
+    return T.es[key] ? t(key, { m: (e && e.minutes) || 10 }) : t("e_net");
   }
+  function go(view) { stopRecording(true); S.view = view; S.err = ""; S.flash = ""; render(); window.scrollTo(0, 0); }
 
   async function api(body) {
     var r, j;
+    body.family = S.family;
     try {
-      r = await fetch("/api", body
-        ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }
-        : { cache: "no-store" });
+      r = await fetch("/api", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       j = await r.json();
     } catch (e) { throw { error: "net" }; }
-    if (!r.ok) throw j || { error: "net" };
+    if (!r.ok) {
+      if (j && j.error === "family" && S.view !== "gate") { S.family = ""; store.del("family"); S.view = "gate"; S.err = errText(j); render(); }
+      throw j || { error: "net" };
+    }
     return j;
   }
   function authBody(extra) {
@@ -254,58 +322,102 @@ footer { text-align: center; font-size: 14px; }
     return b;
   }
 
-  /* ---------- rendering ---------- */
+  /* ---------- chrome ---------- */
   var app = document.getElementById("app");
 
   function renderChrome() {
     document.documentElement.lang = S.lang;
-    document.getElementById("eyebrow").textContent = t("eyebrow");
+    var pub = S.data || S.pub || {};
+    document.getElementById("eyebrow").textContent = pub.family ? t("familyOf", { f: pub.family }) + " · " + t("eyebrow") : t("eyebrow");
     var title = document.getElementById("title");
     title.textContent = "";
     title.append(T[S.lang].title[0] + " ", h("em", { text: T[S.lang].title[1] }));
-    document.title = S.lang === "es" ? "Amigo Secreto Familiar" : "Family Secret Santa";
-    ["en", "es"].forEach(function (l) {
-      document.getElementById("lang-" + l).setAttribute("aria-pressed", String(S.lang === l));
-    });
+    document.title = T[S.lang].title.join(" ");
+    ["en", "es"].forEach(function (l) { document.getElementById("lang-" + l).setAttribute("aria-pressed", String(S.lang === l)); });
     var chips = document.getElementById("chips");
     chips.textContent = "";
-    var st = ((S.data || S.pub) || {}).settings || {};
+    var st = pub.settings || {};
     if (st.budget) chips.append(h("span", { class: "chip", text: t("budget") + ": " + st.budget }));
     if (st.date) chips.append(h("span", { class: "chip", text: t("date") + ": " + st.date }));
+    var noteOn = /^(home|pick|pin|santa)$/.test(S.view) && pub.note;
+    document.getElementById("note").textContent = noteOn ? (pub.note[S.lang] || pub.note.es || "") : "";
     var foot = document.getElementById("foot");
     foot.textContent = "";
-    foot.append(h("button", { class: "link soft", type: "button", text: t("organizer"),
-      onclick: function () { S.view = S.view === "admin" ? (S.session && S.data ? "home" : "pick") : "admin"; S.err = ""; render(); } }));
+    if (S.view !== "gate") foot.append(h("button", { class: "link soft", type: "button", text: t("organizer"),
+      onclick: function () { go(S.view === "admin" ? "home" : "admin"); } }));
+  }
+  function backLink(key, view) {
+    return h("button", { class: "link soft", type: "button", text: t(key), onclick: function () { go(view); } });
   }
 
   function render() {
     renderChrome();
     app.textContent = "";
-    if (S.view === "admin") return renderAdmin();
-    if (S.view === "pin") return renderPin();
-    if (S.view === "home" && S.data) return renderHome();
-    renderPick();
+    var v = S.view;
+    if (v === "gate") return renderGate();
+    if (v === "admin") return renderAdmin();
+    if (v === "pick") return renderPick();
+    if (v === "pin") return renderPin();
+    if (v === "santa" && S.data) return renderSanta();
+    if (v === "kids") return renderKids();
+    if (v === "kid" && S.kidData) return renderKid();
+    renderHome();
   }
 
+  /* ---------- gate + home ---------- */
+  function renderGate() {
+    var code = h("input", { id: "family-code", type: "text", autocomplete: "off", autocapitalize: "characters" });
+    app.append(h("form", { class: "card", onsubmit: async function (ev) {
+        ev.preventDefault();
+        S.family = code.value.trim(); S.err = "";
+        try { S.pub = await api({ action: "state" }); store.set("family", S.family); S.view = "home"; }
+        catch (e) { S.family = ""; S.err = errText(e); }
+        render();
+      } },
+      h("h2", { text: t("gateTitle") }), h("p", { class: "hint", text: t("gateHint") }),
+      h("label", { for: "family-code" }, t("gateLabel"), code),
+      S.err ? h("p", { class: "err", role: "alert", text: S.err }) : null,
+      h("button", { class: "btn", type: "submit", text: t("enter") })));
+  }
+
+  function renderHome() {
+    var doors = h("div", { class: "doors" },
+      h("button", { class: "door santa", type: "button", onclick: openSanta }, icon("svg-santa"),
+        h("div", null, h("strong", { text: t("doorSanta") }), h("span", { text: t("doorSantaSub") }))),
+      h("button", { class: "door nino", type: "button", onclick: function () { go("kids"); loadPublic(); } }, icon("svg-nino"),
+        h("div", null, h("strong", { text: t("doorNino") }), h("span", { text: t("doorNinoSub") }))));
+    app.append(doors);
+    if (S.err) app.append(h("p", { class: "card err", text: S.err }));
+  }
+  async function openSanta() {
+    if (S.session && S.session.token) {
+      try { await loadMe(); return go("santa"); }
+      catch (e) { if (e.error === "auth") { S.session = null; store.del("session"); } }
+    }
+    go("pick"); loadPublic();
+  }
+
+  /* ---------- secret santa ---------- */
   function renderPick() {
+    app.append(backLink("home", "home"));
     app.append(h("div", null, h("h2", { text: t("who") }), h("p", { class: "soft", text: t("whoHint") })));
     if (S.err) app.append(h("p", { class: "card err", text: S.err }));
     var grid = h("div", { class: "names" });
     ((S.pub || {}).people || []).forEach(function (p) {
-      grid.append(h("button", { type: "button", class: "name" + (p.joined ? " joined" : ""),
-        onclick: function () { S.picking = p; S.view = "pin"; S.err = ""; render(); } },
+      grid.append(h("button", { type: "button", class: "name" + (p.joined ? " on" : ""),
+        onclick: function () { S.picking = p; go("pin"); } },
         h("span", { text: p.name }), h("span", { class: "dot", "aria-hidden": "true" })));
     });
-    app.append(grid);
-    if (S.pub) app.append(h("p", { class: "legend soft" }, h("i"), t("legend")));
+    app.append(grid, h("p", { class: "legend soft" }, h("i"), t("legend")));
   }
 
   function renderPin() {
     var p = S.picking, creating = !p.joined;
-    var pin = h("input", { id: "pin", class: "pin", type: "password", inputmode: "numeric", pattern: "[0-9]*", maxlength: "4", autocomplete: "off" });
-    var pin2 = creating ? h("input", { id: "pin2", class: "pin", type: "password", inputmode: "numeric", pattern: "[0-9]*", maxlength: "4", autocomplete: "off" }) : null;
-    var btn = h("button", { class: "btn", type: "submit", text: t("go"), disabled: S.busy });
-    var form = h("form", { class: "card", onsubmit: async function (ev) {
+    var attrs = { class: "pin", type: "password", inputmode: "numeric", pattern: "[0-9]*", maxlength: "4", autocomplete: "off" };
+    var pin = h("input", Object.assign({ id: "pin" }, attrs));
+    var pin2 = creating ? h("input", Object.assign({ id: "pin2" }, attrs)) : null;
+    var btn = h("button", { class: "btn", type: "submit", text: t("go") });
+    app.append(h("form", { class: "card", onsubmit: async function (ev) {
         ev.preventDefault();
         if (S.busy) return;
         var v = pin.value.trim();
@@ -317,7 +429,7 @@ footer { text-align: center; font-size: 14px; }
           S.session = { name: p.key, token: r.token }; store.set("session", S.session);
           S.revealed = false;
           await loadMe();
-          S.view = "home";
+          S.view = "santa";
         } catch (e) {
           S.err = creating && e.error === "bad_pin" ? t("e_taken") : errText(e);
           if (creating && e.error === "bad_pin") p.joined = true;
@@ -330,44 +442,41 @@ footer { text-align: center; font-size: 14px; }
       creating ? h("label", { for: "pin2" }, t("pin2"), pin2) : null,
       S.err ? h("p", { class: "err", role: "alert", text: S.err }) : null,
       h("div", { class: "row" }, btn,
-        h("button", { class: "btn ghost", type: "button", text: t("back"),
-          onclick: function () { S.view = "pick"; S.err = ""; render(); } })),
-      creating ? null : h("p", { class: "hint", text: t("forgot") }));
-    app.append(form);
+        h("button", { class: "btn ghost", type: "button", text: t("back"), onclick: function () { go("pick"); } })),
+      creating ? null : h("p", { class: "hint", text: t("forgot") })));
     pin.focus();
   }
 
-  function wishList(list, editable) {
-    var ul = h("ul", { class: "wishes" });
+  function wishList(list, onRemove, star) {
+    var ul = h("ul", { class: "wishes" + (star ? " star" : "") });
     (list || []).forEach(function (w) {
       var body = h("div", { class: "t" }, h("div", { text: w.text }));
       if (w.link && /^https?:\/\//i.test(w.link)) {
         body.append(h("a", { href: w.link, target: "_blank", rel: "noopener noreferrer", text: t("openLink") + " ↗" }));
       }
-      ul.append(h("li", null, body, editable ? h("button", { class: "x", type: "button", "aria-label": t("remove") + ": " + w.text, text: "✕",
-        onclick: function () { saveMine(mine().wishes.filter(function (x) { return x.id !== w.id; }), mine().note); } }) : null));
+      ul.append(h("li", null, body, onRemove ? h("button", { class: "x", type: "button", "aria-label": t("remove") + ": " + w.text, text: "✕",
+        onclick: function () { onRemove(w); } }) : null));
     });
     return ul;
   }
+  function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   function mine() { return S.data.lists[S.data.me]; }
   function countText(c) { return c === 0 ? t("none") : c === 1 ? t("idea1") : t("ideas", { c: c }); }
 
   async function saveMine(wishes, note) {
     S.flash = t("saving"); S.err = ""; render();
-    try {
-      S.data = await api(authBody({ action: "save", wishes: wishes, note: note }));
-      S.flash = t("saved");
-    } catch (e) { S.flash = ""; S.err = errText(e); }
+    try { S.data = await api(authBody({ action: "save", wishes: wishes, note: note })); S.flash = t("saved"); }
+    catch (e) { S.flash = ""; S.err = errText(e); }
     render();
   }
 
-  function renderHome() {
+  function renderSanta() {
     var d = S.data, meName = nameOf(d.me);
+    app.append(backLink("home", "home"));
     app.append(h("div", { class: "row between" },
       h("h2", { text: t("hi", { n: meName }) }),
       h("button", { class: "link soft", type: "button", text: t("switch", { n: meName }), onclick: signOut })));
 
-    // The tag
     if (!d.recipient) {
       app.append(h("div", { class: "tag" }, h("span", { class: "to", text: t("giving") }),
         h("span", { class: "q", text: "?" }), h("strong", { text: t("notDrawn") }), h("span", { class: "sub", text: t("notDrawnSub") })));
@@ -381,42 +490,38 @@ footer { text-align: center; font-size: 14px; }
         h("span", { class: "who", text: rn }),
         h("button", { class: "link", type: "button", text: t("hide"), onclick: function () { S.revealed = false; render(); } })));
       var rc = h("section", { class: "card" }, h("h2", { text: t("theirList", { n: rn }) }));
-      if (rl.wishes.length) rc.append(wishList(rl.wishes, false)); else rc.append(h("p", { class: "hint", text: t("theirEmpty", { n: rn }) }));
+      if (rl.wishes.length) rc.append(wishList(rl.wishes)); else rc.append(h("p", { class: "hint", text: t("theirEmpty", { n: rn }) }));
       if (rl.note) rc.append(h("p", { class: "note", text: rl.note }));
       app.append(rc);
     }
 
-    // My list
     var my = mine();
     var item = h("input", { id: "new-item", type: "text", maxlength: "200", placeholder: t("itemPh"), "aria-label": t("itemPh"), required: true });
     var link = h("input", { id: "new-link", type: "url", inputmode: "url", maxlength: "600", placeholder: t("linkPh"), "aria-label": t("linkPh") });
     var note = h("textarea", { id: "my-note", maxlength: "400" });
     note.value = my.note || "";
-    var card = h("section", { class: "card" },
+    app.append(h("section", { class: "card" },
       h("h2", { text: t("myList") }), h("p", { class: "hint", text: t("myHint") }),
-      my.wishes.length ? wishList(my.wishes, true) : null,
+      my.wishes.length ? wishList(my.wishes, function (w) {
+        saveMine(my.wishes.filter(function (x) { return x.id !== w.id; }), my.note);
+      }) : null,
       h("form", { class: "addform", onsubmit: function (ev) {
           ev.preventDefault();
           var text = item.value.trim(); if (!text) return;
-          var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-          saveMine(my.wishes.concat([{ id: id, text: text, link: link.value.trim() }]), note.value);
+          saveMine(my.wishes.concat([{ id: newId(), text: text, link: link.value.trim() }]), note.value);
         } }, item, link, h("button", { class: "btn", type: "submit", text: t("add") })),
       h("label", { for: "my-note" }, t("noteLabel"), note),
       h("div", { class: "row" },
-        h("button", { class: "btn ghost small", type: "button", text: t("saveNote"),
-          onclick: function () { saveMine(my.wishes, note.value); } }),
+        h("button", { class: "btn ghost small", type: "button", text: t("saveNote"), onclick: function () { saveMine(my.wishes, note.value); } }),
         S.flash ? h("span", { class: "ok", role: "status", text: S.flash }) : null),
-      S.err ? h("p", { class: "err", role: "alert", text: S.err }) : null);
-    app.append(card);
+      S.err ? h("p", { class: "err", role: "alert", text: S.err }) : null));
 
-    // Everyone
     var all = h("section", { class: "card" }, h("h2", { text: t("all") }));
     var box = h("div");
     d.people.forEach(function (p) {
       if (p.key === d.me) return;
-      var l = d.lists[p.key];
-      var inner = h("div");
-      if (l.wishes.length) inner.append(wishList(l.wishes, false));
+      var l = d.lists[p.key], inner = h("div");
+      if (l.wishes.length) inner.append(wishList(l.wishes));
       if (l.note) inner.append(h("p", { class: "note", text: l.note }));
       var det = h("details", { id: "all-" + p.key }, h("summary", null, p.name, h("span", { text: countText(l.wishes.length) })), inner);
       if (openDetails[p.key]) det.open = true;
@@ -426,9 +531,165 @@ footer { text-align: center; font-size: 14px; }
     all.append(box);
     app.append(all);
   }
-  var openDetails = {};
 
+  /* ---------- kids ---------- */
+  function renderKids() {
+    app.append(backLink("home", "home"));
+    app.append(h("div", null, h("h2", { text: t("kidsTitle") }), h("p", { class: "soft", text: t("kidsHint") })));
+    if (S.err) app.append(h("p", { class: "card err", text: S.err }));
+    var grid = h("div", { class: "names" }), pets = h("div", { class: "names" });
+    ((S.pub || {}).kids || []).forEach(function (k) {
+      var has = k.count || k.hasWish || k.hasAudio;
+      (k.pet ? pets : grid).append(h("button", { type: "button", class: "name kid" + (has ? " on" : ""), onclick: function () { openKid(k); } },
+        h("span", { text: k.name }), h("span", { class: "dot", "aria-hidden": "true" })));
+    });
+    app.append(grid);
+    if (pets.children.length) app.append(h("h2", { text: t("pets") }), pets);
+    app.append(h("p", { class: "legend kid soft" }, h("i"), t("kidsLegend")));
+  }
+  async function openKid(k) {
+    try {
+      S.kidData = await api({ action: "kid", kid: k.key });
+      S.kid = k; S.kidEdit = !(S.kidData.wishes.length || S.kidData.wish || S.kidData.audio);
+      go("kid");
+    } catch (e) { S.err = errText(e); render(); }
+  }
+  async function kidSave(wishes, wish) {
+    S.flash = t("saving"); S.err = ""; render();
+    try { S.kidData = await api({ action: "kidSave", kid: S.kid.key, wishes: wishes, wish: wish }); S.flash = t("saved"); }
+    catch (e) { S.flash = ""; S.err = errText(e); }
+    render();
+  }
+  async function loadAudio(el) {
+    var key = S.kid.key + "@" + S.kidData.audio.at;
+    try {
+      if (S.audioFor !== key) {
+        var r = await fetch("/api/audio?kid=" + encodeURIComponent(S.kid.key), { headers: { "x-family": S.family }, cache: "no-store" });
+        if (!r.ok) throw 0;
+        if (S.audioUrl) URL.revokeObjectURL(S.audioUrl);
+        S.audioUrl = URL.createObjectURL(await r.blob()); S.audioFor = key;
+      }
+      el.src = S.audioUrl;
+    } catch (e) {}
+  }
+  function recType() {
+    if (!window.MediaRecorder || !navigator.mediaDevices) return null;
+    var types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+    for (var i = 0; i < types.length; i++) if (MediaRecorder.isTypeSupported(types[i])) return types[i];
+    return "";
+  }
+  async function startRecording() {
+    var type = recType();
+    S.err = "";
+    try {
+      var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      var opts = { audioBitsPerSecond: 48000 };
+      if (type) opts.mimeType = type;
+      var recorder = new MediaRecorder(stream, opts);
+      var rec = S.rec = { recorder: recorder, stream: stream, chunks: [], started: Date.now(), cancel: false };
+      recorder.ondataavailable = function (ev) { if (ev.data && ev.data.size) rec.chunks.push(ev.data); };
+      recorder.onstop = function () { finishRecording(rec); };
+      recorder.start();
+      rec.timer = setInterval(function () {
+        var s = Math.floor((Date.now() - rec.started) / 1000);
+        var el = document.getElementById("rec-time");
+        if (el) el.textContent = "0:" + String(s).padStart(2, "0");
+        if (s >= 60) stopRecording(false);
+      }, 250);
+      render();
+    } catch (e) { S.rec = null; S.err = t("e_mic"); render(); }
+  }
+  function stopRecording(cancel) {
+    var rec = S.rec;
+    if (!rec) return;
+    rec.cancel = !!cancel;
+    clearInterval(rec.timer);
+    try { if (rec.recorder.state !== "inactive") rec.recorder.stop(); } catch (e) {}
+    rec.stream.getTracks().forEach(function (tr) { tr.stop(); });
+    S.rec = null;
+  }
+  async function finishRecording(rec) {
+    if (rec.cancel || !rec.chunks.length) return;
+    var kid = S.kid.key;
+    var type = (rec.recorder.mimeType || rec.chunks[0].type || "audio/webm").split(";")[0];
+    S.flash = t("uploading"); render();
+    try {
+      var r = await fetch("/api/audio?kid=" + encodeURIComponent(kid), {
+        method: "POST", headers: { "content-type": type, "x-family": S.family }, body: new Blob(rec.chunks, { type: type }) });
+      var j = await r.json();
+      if (!r.ok) throw j;
+      if (S.kid && S.kid.key === kid) { S.kidData = j; S.flash = t("saved"); }
+    } catch (e) { S.flash = ""; S.err = errText(e && e.error ? e : { error: "bad_audio" }); }
+    render();
+  }
+
+  function renderKid() {
+    var k = S.kid, d = S.kidData, edit = S.kidEdit;
+    app.append(backLink("kidsBack", "kids"));
+    var card = h("section", { class: "card" },
+      h("div", null, h("h2", { text: t("letterOf", { n: k.name }) }), h("p", { class: "hint", text: t("letterTo") })));
+    app.append(card);
+
+    // List
+    card.append(h("h3", { text: t("kidList") }));
+    if (d.wishes.length) card.append(wishList(d.wishes, edit ? function (w) {
+      kidSave(d.wishes.filter(function (x) { return x.id !== w.id; }), d.wish);
+    } : null, true));
+    else if (!edit) card.append(h("p", { class: "hint", text: t("kidListEmpty") }));
+    var wish = null;
+    if (edit) {
+      var item = h("input", { id: "kid-item", type: "text", maxlength: "200", placeholder: t("kidItemPh"), "aria-label": t("kidItemPh"), required: true });
+      card.append(h("form", { class: "addform", onsubmit: function (ev) {
+          ev.preventDefault();
+          var text = item.value.trim(); if (!text) return;
+          kidSave(d.wishes.concat([{ id: newId(), text: text }]), wish.value);
+        } }, item, h("button", { class: "btn blue", type: "submit", text: t("add") })));
+    }
+
+    // Written wish
+    card.append(h("h3", { text: t("kidWish") }));
+    if (edit) {
+      wish = h("textarea", { id: "kid-wish", class: "big", maxlength: "1500", placeholder: t("kidWishPh"), "aria-label": t("kidWish") });
+      wish.value = d.wish || "";
+      card.append(wish, h("div", { class: "row" },
+        h("button", { class: "btn blue", type: "button", text: t("saveWish"), onclick: function () { kidSave(d.wishes, wish.value); } })));
+    } else if (d.wish) card.append(h("p", { class: "letter", text: d.wish }));
+    else card.append(h("p", { class: "hint", text: t("kidWishEmpty") }));
+
+    // Voice
+    if (d.audio || edit) card.append(h("h3", { text: t("kidAudio") }));
+    if (S.rec) {
+      card.append(h("div", { class: "rec", role: "status" }, h("i"), h("span", { id: "rec-time", text: "0:00" })),
+        h("button", { class: "btn", type: "button", text: t("stop"), onclick: function () { stopRecording(false); render(); } }));
+    } else {
+      if (d.audio) {
+        var player = h("audio", { id: "kid-audio", controls: true, preload: "metadata" });
+        card.append(player);
+        loadAudio(player);
+      }
+      if (edit) {
+        if (recType() === null) card.append(h("p", { class: "hint", text: t("noRec") }));
+        else card.append(h("div", { class: "row" },
+          h("button", { class: "btn", type: "button", text: d.audio ? t("rerecord") : t("record"), onclick: startRecording }),
+          d.audio ? h("button", { class: "btn ghost small", type: "button", text: t("delAudio"), onclick: async function () {
+            try { S.kidData = await api({ action: "kidAudioDelete", kid: k.key }); S.flash = ""; } catch (e) { S.err = errText(e); }
+            render();
+          } }) : h("span", { class: "hint", text: t("recHint") })));
+      }
+    }
+
+    if (S.flash) card.append(h("p", { class: "ok", role: "status", text: S.flash }));
+    if (S.err) card.append(h("p", { class: "err", role: "alert", text: S.err }));
+    if (!S.rec) card.append(h("button", { class: "btn ghost", type: "button", text: edit ? t("done") : t("write"),
+      onclick: function () {
+        if (edit && wish && wish.value.trim() !== (d.wish || "")) { S.kidEdit = false; return kidSave(d.wishes, wish.value); }
+        S.kidEdit = !edit; S.flash = ""; S.err = ""; render();
+      } }));
+  }
+
+  /* ---------- organizer ---------- */
   function renderAdmin() {
+    app.append(backLink("home", "home"));
     var card = h("section", { class: "card" }, h("h2", { text: t("organizer") }));
     app.append(card);
     if (!S.adminOpen) {
@@ -446,7 +707,7 @@ footer { text-align: center; font-size: 14px; }
     var pub = S.pub, joined = pub.people.filter(function (p) { return p.joined; }).length;
     async function run(body, flash) {
       body.action = "admin"; body.code = S.adminCode;
-      try { S.pub = await api(body); S.flash = flash || ""; S.err = ""; if (S.session) { try { await loadMe(); } catch (e) {} } }
+      try { S.pub = await api(body); S.flash = flash || ""; S.err = ""; S.data = null; }
       catch (e) { S.err = errText(e); }
       S.confirmDraw = false; render();
     }
@@ -472,26 +733,61 @@ footer { text-align: center; font-size: 14px; }
         p.joined ? h("button", { class: "btn ghost small", type: "button", text: t("resetPin"),
           onclick: function () { run({ op: "resetPin", name: p.key }, t("resetDone") + ": " + p.name); } }) : null));
     });
-    app.append(h("section", { class: "card" }, ul));
+    app.append(h("section", { class: "card" }, h("h3", { text: t("doorSanta") }), ul));
+
+    var kl = h("ul", { class: "wishes adm" });
+    pub.kids.forEach(function (k) {
+      var has = k.count || k.hasWish || k.hasAudio;
+      var boughtCount = k.bought ? Object.values(k.bought).filter(Boolean).length : 0;
+      var total = (k.wishes || []).length;
+      var hintText = has ? t("hasLetter") + (k.hasAudio ? ", " + t("withAudio") : "") : t("noLetter");
+      var nameEl = h("strong", { text: k.name });
+      if (total) {
+        var pill = h("span", { class: "progress-pill", text: boughtCount + "/" + total + " 🎁" });
+        nameEl.append(pill);
+      }
+      var li = h("li", null,
+        h("div", { class: "t" }, nameEl, h("div", { class: "hint", text: hintText })),
+        has ? h("button", { class: "btn ghost small", type: "button", text: t("clearKid"),
+          onclick: (function(key, name) { return function () { run({ op: "clearKid", kid: key }, t("clearDone") + ": " + name); }; })(k.key, k.name) }) : null);
+      if (k.wishes && k.wishes.length) {
+        var wl = h("ul", { class: "wishes star kid-wishes" });
+        k.wishes.forEach(function(w) {
+          var isBought = !!(k.bought && k.bought[w.id]);
+          wl.append(h("li", { class: isBought ? "bought" : "" },
+            h("span", { class: "t", text: w.text }),
+            h("button", {
+              class: "bought-btn btn ghost small" + (isBought ? " active" : ""),
+              type: "button",
+              text: isBought ? ("✓ " + t("bought")) : t("markBought"),
+              onclick: (function(key, id, bought) { return function() {
+                run({ op: "kidBought", kid: key, id: id, bought: !bought });
+              }; })(k.key, w.id, isBought)
+            })));
+        });
+        li.append(wl);
+      }
+      kl.append(li);
+    });
+    app.append(h("section", { class: "card" }, h("h3", { text: t("kidsAdm") }), kl));
   }
 
   /* ---------- data ---------- */
   async function loadMe() { S.data = await api(authBody({ action: "me" })); }
   function signOut() {
-    S.session = null; S.data = null; S.revealed = false; S.view = "pick"; S.flash = ""; S.err = "";
-    store.del("session"); render(); loadPublic();
+    S.session = null; S.data = null; S.revealed = false; store.del("session");
+    go("pick"); loadPublic();
   }
   async function loadPublic() {
-    try { S.pub = await api(); if (S.view === "pick") render(); }
-    catch (e) { if (S.view === "pick") { S.err = errText(e); render(); } }
+    try { S.pub = await api({ action: "state" }); if (/^(home|pick|kids)$/.test(S.view)) render(); }
+    catch (e) { if (S.view !== "gate") { S.err = errText(e); render(); } }
   }
   async function refresh() {
     var a = document.activeElement;
-    if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return;   // don't redraw while someone types
-    if (S.view === "home" && S.session) {
-      try { await loadMe(); S.flash = ""; render(); }
-      catch (e) { if (e.error === "auth") signOut(); }
-    } else if (S.view === "pick") loadPublic();
+    if (S.rec || (a && /^(INPUT|TEXTAREA|AUDIO)$/.test(a.tagName))) return;
+    if (S.view === "santa" && S.session) {
+      try { await loadMe(); S.flash = ""; render(); } catch (e) { if (e.error === "auth") signOut(); }
+    } else if (/^(home|pick|kids)$/.test(S.view)) loadPublic();
   }
 
   document.querySelectorAll(".lang button").forEach(function (b) {
@@ -502,11 +798,9 @@ footer { text-align: center; font-size: 14px; }
 
   render();
   (async function start() {
-    if (S.session && S.session.name && S.session.token) {
-      try { await loadMe(); S.view = "home"; render(); return; }
-      catch (e) { if (e.error === "auth") { S.session = null; store.del("session"); } }
-    }
-    loadPublic();
+    if (!S.family) return;
+    try { S.pub = await api({ action: "state" }); S.view = "home"; render(); }
+    catch (e) { if (e.error !== "family") { S.err = errText(e); render(); } }
   })();
 })();
 </script>
